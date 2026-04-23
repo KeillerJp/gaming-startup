@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Juegos{% endblock %}
+
+{% block content %}
+    <h2>Juegos y Diversión</h2>
+
+    <h3>Cajero</h3>
+    <form method="POST">
+        <label for="num1">Cantidad de productos:</label>
+        <input type="text" id="num1" name="num1" required>
+        
+        <label for="num2">Precio por producto:</label>
+        <input type="text" id="num2" name="num2" required>
+        
+        <button type="submit">Calcular total</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if resultado is not none %}
+        <h3>Resultado: {{ resultado }}</h3>
+    {% endif %}
+
+    <h2>🔥 Top 3 Juegos Destacados</h2>
+    <div class="galeria">
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Dead_cells_cover_art.png" alt="Dead Cells">
+            <h2>Dead Cells</h2>
+            <p><span>Precio:</span> $20.000</p>
+        </div>
+        <div class="card">
+            <img src="https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2018/06/hollow-knight.jpg?tf=1200x900" alt="Hollow Knight">
+            <h2>Hollow Knight</h2>
+            <p><span>Precio:</span> $22.000</p>
+        </div>
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsRo2xEUEZMHAgq2tI7BMELsUiEIssf8FzQw&s" alt="Clash Royale">
+            <h2>Clash Royale</h2>
+            <p><span>Recargas:</span> $10.000 - $100.000</p>
+        </div>
+    </div>
+
+    <h2>🔑 Acceso restringido</h2>
+    <form method="POST" action="/login">
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Entrar</button>
+    </form>
+{% endblock %}

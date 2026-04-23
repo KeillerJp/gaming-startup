@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<form class="container" method="post">
+  <h2>Iniciar sesión</h2>
+
+  <div class="campos">
+    <label class="label-form" for="username">Usuario:</label>
+    <input class="inputs" type="text" id="username" name="username" placeholder="ejemplo123" required />
+  </div>
+
+  <div class="campos">
+    <label class="label-form" for="password">Contraseña:</label>
+    <input class="inputs" type="password" id="password" name="password" placeholder="*****" required />
+  </div>
+
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <button class="button" type="submit">Entrar</button>
+
+  <p>
+    ¿No tienes usuario?
+    <a class="register-text" href="{{ url_for('registrar') }}">Regístrate</a>
+  </p>
+</form>
+{% endblock %}

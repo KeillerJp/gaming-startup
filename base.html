@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Startup - {% block title %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="{{ url_for('principal') }}">Gaming Startup</a>
+            <div class="menu">
+                <a href="{{ url_for('principal') }}">Inicio</a>
+                <a href="{{ url_for('juegos') }}">Multiplicador</a>
+                <a href="{{ url_for('elotro') }}">Amigos</a>
+                <a href="{{ url_for('acerca') }}">Acerca</a>
+                <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+                {% if session.get('usuario') %}
+                    <span class="usuario">Usuario: {{ session['usuario']|upper }}</span>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

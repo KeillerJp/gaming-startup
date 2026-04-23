@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Amigos{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">Bienvenido a mi sitio web</h1>
+    {% if name %}
+    <p>Hola, {{ name | upper }}!</p>
+    {% else %}
+    <p>Hola, desconocido!</p>
+    {% endif %}
+
+    <h2>Lista de amigos</h2>
+    <ul>
+      {% for amigo in amigos %}
+      <li>{{ amigo }}</li>
+      {% endfor %}
+    </ul>
+
+    <p>La fecha es {{ current_date }}</p>
+  </div>
+</section>
+{% endblock %}

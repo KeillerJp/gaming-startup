@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Login / Registro{% endblock %}
+{% block content %}
+<form class="container" method="post">
+  <h2>Iniciar sesión o registrarse</h2>
+
+  <div class="campos">
+    <label class="label-form" for="username">Usuario:</label>
+    <input class="inputs" type="text" id="username" name="username" required />
+  </div>
+
+  <div class="campos">
+    <label class="label-form" for="password">Contraseña:</label>
+    <input class="inputs" type="password" id="password" name="password" required />
+  </div>
+
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+  {% if message %}
+  <p class="message">{{ message }}</p>
+  {% endif %}
+
+  <button class="button" name="action" value="register" type="submit">
+    Registrar
+  </button>
+
+  <p>
+    ¿Ya tienes cuenta?
+    <a class="register-text" href="{{ url_for('login') }}">Inicia sesión</a>
+  </p>
+</form>
+{% endblock %}

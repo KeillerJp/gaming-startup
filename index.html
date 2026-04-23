@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h2>Bienvenido a nuestra startup de gaming 🎮</h2>
+    <p>
+        Ofrecemos videojuegos, recargas y experiencias únicas para gamers.<br>
+        Nuestra misión es llevar la diversión a otro nivel.
+    </p>
+</div>
+<section id="video-emprendimiento" style="text-align:center; padding: 30px; background-color: #0a0a0a; color: white;">
+  <h2 style="font-size: 2em; margin-bottom: 10px;">🎮 Nuestro Emprendimiento: GameZone</h2>
+  <p style="font-size: 1.1em; margin-bottom: 20px;">
+    Compra y venta de videojuegos nuevos y usados — ¡El lugar donde los gamers hacen negocio!
+  </p>
+
+
+  <video width="640" height="360" controls autoplay loop muted style="border-radius: 12px; box-shadow: 0 0 20px #00ffff;">
+    <source src="static/game.mp4" type="video/mp4">
+    Tu navegador no soporta el elemento de video.
+  </video>
+</section>
+<h2>Juegos a la venta o recargas de juegos</h2>
+<div class="galeria">
+    {% for juego in juegos %}
+    <div class="card">
+        <img src="{{ juego.img }}" alt="{{ juego.nombre }}">
+        <h2>{{ juego.nombre | upper }}</h2>
+        {% for precio in juego.precio %}
+        <p><span>{{ precio }}</span></p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
